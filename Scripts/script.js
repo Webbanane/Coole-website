@@ -1,5 +1,8 @@
-
 let CCount = 0;
+
+let Cvalue = 1;
+
+let NextX2 = 100;
 
 const colors = ["#a0009d", "#ff0000", "#0b00a4", "#171717"];
 
@@ -29,10 +32,19 @@ function declick() {
 }
 
 function clicked() {
-    CCount++;
+    CCount += Cvalue;
     document.getElementById("score").textContent = CCount;
     document.body.classList.add("CCanim");
     setTimeout(declick, 50);
+    if (CCount >= NextX2) {
+        document.getElementById("x2B").style.display = "block";
+    }
+}
+
+function x2B() {
+    Cvalue *= 2;
+    NextX2 *= 2;
+    document.getElementById("x2B").style.display = "none";
 }
 
 function ModeChange() {
