@@ -4,6 +4,10 @@ let Cvalue = 1;
 
 let NextX2 = 100;
 
+let ZCounter = 0
+
+setInterval(ZClock, 1000);
+
 const colors = ["#a0009d", "#ff0000", "#0b00a4", "#171717"];
 
 let dark = localStorage.getItem("dark") === "true";
@@ -39,12 +43,25 @@ function clicked() {
     if (CCount >= NextX2) {
         document.getElementById("x2B").style.display = "block";
     }
+    if (CCount >= 200) {
+        document.getElementById("ZüB").style.display = "block";
+    }
 }
 
 function x2B() {
     Cvalue *= 2;
     NextX2 *= 2;
     document.getElementById("x2B").style.display = "none";
+}
+function ZüB() {
+    CCount -= 200;
+    document.getElementById("ZüB").style.display = "none"
+    ZCounter += 1
+    document.getElementById("score").textContent = CCount
+}
+function ZClock() {
+    CCount += ZCounter;
+    document.getElementById("score").textContent = CCount;
 }
 
 function ModeChange() {
