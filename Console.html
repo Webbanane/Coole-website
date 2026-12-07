@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coole Website</title>
+    <style>
+      body {
+        background-color: black;
+      }
+      p {
+        color: green;
+        font-weight: bold;
+        font-family: monospace;
+        font-size: medium;
+      }
+      #Terminal-Lastline {
+        display: flex;
+        align-items: center;
+      }
+      input::placeholder {
+        color: green;
+      }
+      input {
+        background-color: black;
+        color: green;
+        outline: none;
+        border: 0;
+        font-weight: bold;
+        font-family: monospace;
+        font-size: medium;
+        caret-color: green;
+      }
+      .red {
+        color: red;
+      }
+
+      .green {
+        color: green;
+      }
+      .beige {
+        color: burlywood;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="Terminal-history">
+      @<span id="username">unspecified</span> /Coole-website/<br>
+      >terminal initialized<br>
+      >system boot<br>
+      >connecting to server...<br>
+    </p>
+    <div id="Terminal-Lastline">
+      <p>></p>
+      <input type="text" id="Terminal-input" placeholder="_">
+    </div>
+  </body>
+  <script>
+    
+    let Username = "unspecified";
+    let locked = true;
+    let loggingIn = false;
+    let admin = false
+
+    function write(text, color = "green") {
+    const terminal = document.getElementById("Terminal-history");
+
+    const line = document.createElement("span");
+    line.textContent = text;
+    line.className = color;
+
+    terminal.appendChild(line);
+    terminal.appendChild(document.createElement("br"));
+    }
+    document.getElementById("Terminal-input").addEventListener("keydown", function(event) {
+      if (event.key === "Enter" && locked === false) {
+        
+        let input = this.value.toLowerCase();
+
+        write(">" + input);
+        this.value = "";
+
+        if(loggingIn) {
+          if(input === "wb"){
+            write(">logged in as webbanane");
+            Username = "webbanane";
+            document.getElementById("username").textContent = Username;
+            admin = true;
+          }
+          else {
+            write(">login failed", "red");
+          }
+
+          loggingIn = false;
+          return;
+        }
+
+        if(input === "admin") {
+          write(">enter admin password:", "beige");
+          loggingIn = true;
+        }
+
+        document.getElementById("username").textContent = Username;
+      }
+    });
+    setTimeout(init,3000)
+    function init(){
+      write(">ERROR$410 connecton cancelled: admin token required", "red");
+      locked = false
+    }
+  </script>
+</html>
