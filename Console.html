@@ -88,7 +88,6 @@
           if(input === password){
             write(">logged in as webbanane");
             Username = "webbanane";
-            document.getElementById("username").textContent = Username;
             admin = true;
           }
           else {
@@ -103,8 +102,6 @@
           write(">enter admin password:");
           loggingIn = true;
         }
-
-        document.getElementById("username").textContent = Username;
       }
     });
     setTimeout(init,3000)
