@@ -45,7 +45,7 @@
   </head>
   <body>
     <p id="Terminal-history">
-      @<span id="username">unspecified</span> /Coole-website/<br>
+      @unspecified /Coole-website/<br>
       >terminal initialized<br>
       >system boot<br>
       >connecting to server...<br>
@@ -61,6 +61,7 @@
     let locked = true;
     let loggingIn = false;
     let admin = false
+    let password = "170812"
 
     function write(text, color = "green") {
     const terminal = document.getElementById("Terminal-history");
@@ -76,12 +77,15 @@
       if (event.key === "Enter" && locked === false) {
         
         let input = this.value.toLowerCase();
-
-        write(">" + input);
+        if(input === password){
+          write("@" + Username + " /Coole-website/ ******", "beige");
+        }else{
+          write("@" + Username + " /Coole-website/ " + input, "beige");
+        }
         this.value = "";
 
         if(loggingIn) {
-          if(input === "wb"){
+          if(input === password){
             write(">logged in as webbanane");
             Username = "webbanane";
             document.getElementById("username").textContent = Username;
@@ -96,7 +100,7 @@
         }
 
         if(input === "admin") {
-          write(">enter admin password:", "beige");
+          write(">enter admin password:");
           loggingIn = true;
         }
 
