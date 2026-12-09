@@ -60,6 +60,7 @@
     let Username = "unspecified";
     let locked = true;
     let loggingIn = false;
+    let cheating = false;
     let admin = false
     let password = "170812"
 
@@ -96,6 +97,27 @@
 
           loggingIn = false;
           return;
+        }
+        if(cheating) {
+          const nScore = Number(input);
+          if (Number.isSafeInteger(nScore) && nScore >= 0) {
+            localStorage.setItem("cheatScore", String(nScore));
+            write(">CC score set to " + nScore);
+          } else {
+            write(">non integer numbers are not supported", "red");
+          }
+          cheating = false;
+          return;
+        }
+
+        if(input === "cccheat"){
+          if(!admin){
+            write(">admin token required", "red");
+            return;
+          }
+          write(">admin command recieved");
+          write(">set new CC score:");
+          cheating = true;
         }
 
         if(input === "admin") {

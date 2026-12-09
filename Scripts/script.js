@@ -1,4 +1,8 @@
 let CCount = 0;
+const saveScore = Number(localStorage.getItem("cheatScore"));
+if (Number.isSafeInteger(saveScore) && saveScore >= 0) {
+    CCount = saveScore
+}
 
 let Cvalue = 1;
 
