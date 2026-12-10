@@ -68,6 +68,16 @@ function ZClock() {
     document.getElementById("score").textContent = CCount;
 }
 
+function showDiv(id) {
+  let pages = document.querySelectorAll(".page");
+
+  pages.forEach(function(page) {
+    page.style.display = "none";
+  });
+
+  document.getElementById(id).style.display = "block";
+}
+
 function ModeChange() {
     const isDark = document.body.classList.toggle("darkmode");
     const logo = document.getElementById("logo");
