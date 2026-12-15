@@ -106,6 +106,7 @@
     }
     .page {
         display: none;
+        padding-right: 220px;
     }
 
     #start {
