@@ -88,6 +88,18 @@ function ModeChange() {
 
     localStorage.setItem("dark", String(isDark));
 }
+function clock() {
+  let jetzt = new Date();
+
+  let h = String(jetzt.getHours()).padStart(2, "0");
+  let m = String(jetzt.getMinutes()).padStart(2, "0");
+  let s = String(jetzt.getSeconds()).padStart(2, "0");
+
+  document.getElementById("clock").textContent = h + ":" + m + ":" + s;
+}
+
+setInterval(clock, 1000);
+clock();
 
 // Gespeicherten Modus wiederherstellen
 if (dark) {
