@@ -6,6 +6,12 @@
         font-family: arial;
         color: black;
     }
+    p {
+        font-family: arial;
+    }
+    body {
+        position: relative;
+    }
     #chinchilla {
         width: 200px;
     }
@@ -86,11 +92,11 @@
     }
     #rightbar {
         position: absolute;
-        top: 235px;
+        top: 233px;
         right: 0;
+        bottom: 0;
 
         width: 150px;
-        height: 100vh;
 
         background-color: white;
 
